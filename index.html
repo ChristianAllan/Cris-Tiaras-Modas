@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdf3f5">
+<title>Cris Tiaras Modas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #fdf3f5; --papel: #fffafb; --rosa-claro: #f8dfe6;
+    --rosa: #d4607f; --rosa-escuro: #a8405d;
+    --dourado: #c19a3e; --dourado-claro: #e6d09a;
+    --texto: #4a2b35; --texto-suave: #8a6672; --verde: #4f7a5a;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Lora", Georgia, serif; font-size: 16px; line-height: 1.6; }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header { text-align: center; padding: 36px 20px 8px; position: relative; }
+  .coroa { width: 46px; height: auto; display: block; margin: 0 auto -6px; }
+  .marca { font-family: "Great Vibes", cursive; font-size: 84px; line-height: 1; color: var(--rosa); margin: 0; font-weight: 400; }
+  .sub { font-size: 22px; color: var(--rosa); letter-spacing: .04em; margin: 2px 0 0; }
+  .fio-dourado { width: min(360px, 70%); height: 14px; margin: 10px auto 0; display: block; }
+  .sessao { position: absolute; top: 12px; right: 16px; font-size: 13px; color: var(--texto-suave); text-align: right; }
+  .sessao button { margin-top: 4px; }
+
+  .resumo { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: center; padding: 22px 0 6px; color: var(--texto-suave); }
+  .resumo strong { color: var(--texto); font-weight: 600; font-size: 1.15em; }
+  .resumo .total strong { color: var(--rosa-escuro); font-size: 1.5em; }
+
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 20px 0 40px; align-items: start; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } .marca { font-size: 68px; } .sessao { position: static; text-align: center; margin-bottom: 8px; } }
+
+  h2 { font-weight: 500; font-size: 22px; margin: 0 0 14px; color: var(--rosa-escuro); }
+
+  .form { background: var(--papel); border: 1px solid var(--dourado-claro); border-radius: 4px; padding: 22px; }
+  label { display: block; font-size: 14px; color: var(--texto-suave); margin: 14px 0 4px; }
+  form > label:first-child { margin-top: 0; }
+  input[type=text], input[type=search], input[type=email], input[type=password] {
+    width: 100%; font: inherit; color: var(--texto); background: #fff;
+    border: 1px solid #e7cfd6; border-radius: 4px; padding: 10px 12px;
+  }
+  input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--dourado); outline-offset: 2px; }
+  button { font: inherit; cursor: pointer; border-radius: 4px; padding: 10px 16px; border: 1px solid var(--rosa); background: var(--rosa); color: #fff; }
+  button:hover { background: var(--rosa-escuro); border-color: var(--rosa-escuro); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .form button { width: 100%; margin-top: 20px; }
+  button.leve { background: transparent; color: var(--rosa-escuro); border-color: #e7cfd6; padding: 5px 12px; font-size: 14px; }
+  button.leve:hover { background: var(--rosa-claro); border-color: var(--rosa); }
+  .aviso-erro { color: #b3263e; font-size: 14px; min-height: 1.4em; margin: 10px 0 0; }
+
+  #login { max-width: 400px; margin: 24px auto 60px; padding: 0 20px; }
+
+  .busca { margin-bottom: 14px; }
+  .cliente { border-bottom: 1px solid var(--dourado-claro); padding: 14px 0; }
+  .cliente:first-of-type { border-top: 1px solid var(--dourado-claro); }
+  .cliente-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .cliente-nome { font-size: 19px; font-weight: 500; margin: 0; }
+  .cliente-total { color: var(--rosa-escuro); font-weight: 600; }
+  .itens { list-style: none; margin: 8px 0 0; padding: 0; }
+  .item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 7px 0 7px 14px; border-left: 2px solid var(--rosa-claro); margin-top: 6px; }
+  .item-info { flex: 1 1 180px; }
+  .item-produto { display: block; }
+  .item-data { font-size: 13px; color: var(--texto-suave); }
+  .item-valor { font-weight: 500; min-width: 90px; text-align: right; }
+  .item-acoes { display: flex; gap: 6px; }
+  .vazio { color: var(--texto-suave); padding: 24px 0; }
+
+  .historico { grid-column: 1 / -1; margin-top: 8px; }
+  details { background: var(--papel); border: 1px solid var(--dourado-claro); border-radius: 4px; padding: 0 20px; }
+  summary { cursor: pointer; padding: 16px 0; font-size: 22px; color: var(--rosa-escuro); font-weight: 500; }
+  .hist-lista { list-style: none; margin: 0; padding: 0 0 12px; }
+  .hist-item { display: grid; grid-template-columns: 170px 100px 1fr auto; gap: 4px 14px; padding: 9px 0; border-top: 1px solid var(--rosa-claro); font-size: 15px; }
+  @media (max-width: 640px) { .hist-item { grid-template-columns: 1fr auto; } }
+  .hist-data { color: var(--texto-suave); font-size: 13px; }
+  .etiqueta { font-weight: 600; }
+  .etiqueta.compra { color: var(--rosa-escuro); }
+  .etiqueta.pagamento { color: var(--verde); }
+  .etiqueta.exclusao { color: var(--texto-suave); }
+  .hist-valor { text-align: right; font-weight: 500; }
+
+  footer { text-align: center; padding: 10px 20px 40px; color: var(--texto-suave); font-size: 14px; }
+  footer .acoes { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+
+  dialog { border: 1px solid var(--dourado); border-radius: 4px; background: var(--papel); color: var(--texto); padding: 24px; max-width: 380px; width: calc(100% - 40px); font: inherit; }
+  dialog::backdrop { background: rgba(74, 43, 53, .35); }
+  dialog h3 { margin: 0 0 8px; font-weight: 500; color: var(--rosa-escuro); font-size: 20px; }
+  dialog p { margin: 0 0 12px; }
+  dialog .botoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sessao" id="sessao" hidden>
+    <span id="sessao-email"></span><br>
+    <button class="leve" id="btn-sair" type="button">Sair</button>
+  </div>
+  <svg class="coroa" viewBox="0 0 60 40" aria-hidden="true">
+    <path d="M6 34 L2 10 L16 22 L30 4 L44 22 L58 10 L54 34 Z" fill="none" stroke="#c19a3e" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="2" cy="9" r="3" fill="#c19a3e"/><circle cx="30" cy="4" r="3" fill="#c19a3e"/><circle cx="58" cy="9" r="3" fill="#c19a3e"/>
+  </svg>
+  <h1 class="marca">Cris</h1>
+  <p class="sub">Tiaras Modas</p>
+  <svg class="fio-dourado" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 2 Q180 22 360 2" fill="none" stroke="#c19a3e" stroke-width="2"/>
+  </svg>
+</header>
+
+<!-- Tela de entrada -->
+<section id="login" hidden>
+  <div class="form">
+    <h2>Entrar</h2>
+    <form id="form-login">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required>
+      <p class="aviso-erro" id="erro-login" role="alert"></p>
+      <button type="submit" id="btn-entrar">Entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- Carregando -->
+<p class="vazio" id="carregando" style="text-align:center">Carregando…</p>
+
+<!-- Aplicativo -->
+<div class="container" id="app" hidden>
+  <div class="resumo" id="resumo"></div>
+
+  <main>
+    <section class="form" aria-labelledby="t-nova">
+      <h2 id="t-nova">Nova compra</h2>
+      <form id="form-compra" autocomplete="off" novalidate>
+        <label for="nome">Nome da cliente</label>
+        <input type="text" id="nome" list="lista-nomes" placeholder="Ex.: Maria">
+        <datalist id="lista-nomes"></datalist>
+
+        <label for="produto">Produto</label>
+        <input type="text" id="produto" placeholder="Ex.: Laço, Blusa azul">
+
+        <label for="valor">Valor que ela deve (R$)</label>
+        <input type="text" id="valor" inputmode="decimal" placeholder="Ex.: 25,00">
+
+        <p class="aviso-erro" id="erro" role="alert"></p>
+        <button type="submit" id="btn-add">Adicionar compra</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="t-devendo">
+      <h2 id="t-devendo">Quem está devendo</h2>
+      <input type="search" class="busca" id="busca" placeholder="Buscar pelo nome ou produto" aria-label="Buscar">
+      <div id="clientes"></div>
+    </section>
+
+    <section class="historico">
+      <details>
+        <summary>Histórico de movimentações</summary>
+        <ul class="hist-lista" id="historico"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="acoes">
+      <button class="leve" id="btn-exportar" type="button">Baixar backup</button>
+      <button class="leve" id="btn-importar" type="button">Restaurar backup</button>
+      <input type="file" id="arquivo" accept="application/json" hidden>
+    </div>
+    Os dados ficam salvos na nuvem e aparecem em todos os aparelhos conectados.
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <h3 id="dlg-titulo"></h3>
+  <p id="dlg-texto"></p>
+  <input type="text" id="dlg-input" inputmode="decimal" hidden>
+  <p class="aviso-erro" id="dlg-erro" role="alert"></p>
+  <div class="botoes">
+    <button type="button" class="leve" id="dlg-cancelar">Cancelar</button>
+    <button type="button" id="dlg-ok">Confirmar</button>
+  </div>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
+         collection, doc, onSnapshot, query, orderBy, limit, writeBatch }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDW_qwjXEfHWHT-mWzpo21iRXubYU9lxnE",
+  authDomain: "cris-tiaras-modas.firebaseapp.com",
+  projectId: "cris-tiaras-modas",
+  storageBucket: "cris-tiaras-modas.firebasestorage.app",
+  messagingSenderId: "951225582023",
+  appId: "1:951225582023:web:2698f53634a357ad4fd9e2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+let db;
+try {
+  db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch (e) { db = getFirestore(app); }
+
+const $ = (id) => document.getElementById(id);
+let estado = { itens: [], historico: [] };
+let usuario = null;
+let cancelar = [];
+
+/* ---------- Utilidades ---------- */
+const brl = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const chaveNome = (n) => String(n).trim().toLowerCase();
+const agora = () => new Date().toISOString();
+const quando = (iso) => new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const quandoCurto = (iso) => new Date(iso).toLocaleDateString("pt-BR");
+const quem = () => (usuario && usuario.email ? usuario.email.split("@")[0] : "");
+
+function lerValor(texto) {
+  let t = String(texto).replace(/[^\d,.]/g, "");
+  if (!t) return NaN;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  const n = parseFloat(t);
+  return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+}
+function criar(tag, classe, texto) {
+  const el = document.createElement(tag);
+  if (classe) el.className = classe;
+  if (texto !== undefined) el.textContent = texto;
+  return el;
+}
+function falha(e) {
+  console.error(e);
+  alert(e && e.code === "permission-denied"
+    ? "Este e-mail não tem permissão para alterar os dados. Confira as regras do Firestore."
+    : "Não foi possível salvar. Verifique a internet e tente de novo.");
+}
+
+/* ---------- Login ---------- */
+function mostrar(tela) {
+  $("login").hidden = tela !== "login";
+  $("app").hidden = tela !== "app";
+  $("carregando").hidden = tela !== "carregando";
+  $("sessao").hidden = tela !== "app";
+}
+$("form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("btn-entrar"); btn.disabled = true; $("erro-login").textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value);
+  } catch (err) {
+    const c = err.code || "";
+    $("erro-login").textContent =
+      c === "auth/network-request-failed" ? "Sem conexão com a internet."
+      : c === "auth/too-many-requests" ? "Muitas tentativas. Aguarde um pouco e tente de novo."
+      : "E-mail ou senha incorretos.";
+  }
+  btn.disabled = false;
+});
+$("btn-sair").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, (u) => {
+  cancelar.forEach((f) => f()); cancelar = [];
+  usuario = u;
+  if (!u) { estado = { itens: [], historico: [] }; $("senha").value = ""; mostrar("login"); return; }
+  $("sessao-email").textContent = u.email;
+  mostrar("carregando");
+  let pronto = false;
+  const aoErro = (err) => {
+    console.error(err);
+    $("carregando").textContent = err.code === "permission-denied"
+      ? "Este e-mail não tem permissão para ver os dados."
+      : "Não foi possível carregar os dados. Verifique a internet.";
+    $("carregando").hidden = false; $("app").hidden = true;
+  };
+  const abrir = () => { if (!pronto) { pronto = true; mostrar("app"); } desenhar(); };
+  cancelar.push(onSnapshot(collection(db, "itens"), (snap) => {
+    estado.itens = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    abrir();
+  }, aoErro));
+  cancelar.push(onSnapshot(query(collection(db, "historico"), orderBy("data", "desc"), limit(300)), (snap) => {
+    estado.historico = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    if (pronto) desenhar();
+  }, aoErro));
+});
+
+/* ---------- Ações ---------- */
+function linhaHist(batch, tipo, item, valor) {
+  batch.set(doc(collection(db, "historico")),
+    { tipo, nome: item.nome, produto: item.produto, valor, data: agora(), por: quem() });
+}
+async function adicionarCompra(nome, produto, valor) {
+  const b = writeBatch(db);
+  const item = { nome: nome.trim(), produto: produto.trim(), valor, data: agora() };
+  b.set(doc(collection(db, "itens")), item);
+  linhaHist(b, "compra", item, valor);
+  try { await b.commit(); } catch (e) { falha(e); }
+}
+async function registrarPagamento(id, valor) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  const pago = Math.min(valor, item.valor);
+  const b = writeBatch(db);
+  if (item.valor - pago <= 0) b.delete(doc(db, "itens", id));
+  else b.update(doc(db, "itens", id), { valor: item.valor - pago });
+  linhaHist(b, "pagamento", item, pago);
+  try { await b.commit(); } catch (e) { falha(e); }
+}
+async function excluirItem(id) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  const b = writeBatch(db);
+  b.delete(doc(db, "itens", id));
+  linhaHist(b, "exclusao", item, item.valor);
+  try { await b.commit(); } catch (e) { falha(e); }
+}
+
+/* ---------- Janela de confirmação ---------- */
+const dlg = $("dlg");
+let aoConfirmar = null;
+function abrirJanela({ titulo, texto, campo, valorInicial, botao }, callback) {
+  $("dlg-titulo").textContent = titulo;
+  $("dlg-texto").textContent = texto;
+  $("dlg-erro").textContent = "";
+  const input = $("dlg-input");
+  input.hidden = !campo;
+  input.value = valorInicial || "";
+  $("dlg-ok").textContent = botao;
+  aoConfirmar = callback;
+  dlg.showModal();
+  if (campo) { input.focus(); input.select(); }
+}
+$("dlg-cancelar").addEventListener("click", () => dlg.close());
+$("dlg-ok").addEventListener("click", () => {
+  const input = $("dlg-input");
+  if (!input.hidden) {
+    const v = lerValor(input.value);
+    if (!(v > 0)) { $("dlg-erro").textContent = "Digite um valor maior que zero."; return; }
+    dlg.close(); aoConfirmar(v);
+  } else { dlg.close(); aoConfirmar(); }
+});
+$("dlg-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("dlg-ok").click(); } });
+
+/* ---------- Desenho da tela ---------- */
+function desenhar() {
+  const total = estado.itens.reduce((s, i) => s + i.valor, 0);
+  const nomes = new Set(estado.itens.map((i) => chaveNome(i.nome)));
+
+  const resumo = $("resumo"); resumo.replaceChildren();
+  const a = criar("span", "total"); a.append("Total a receber: ", criar("strong", "", brl(total)));
+  const b = criar("span"); b.append("Clientes devendo: ", criar("strong", "", String(nomes.size)));
+  resumo.append(a, b);
+
+  const dl = $("lista-nomes"); dl.replaceChildren();
+  const vistos = new Map();
+  [...estado.historico].reverse().forEach((h) => vistos.set(chaveNome(h.nome), h.nome));
+  estado.itens.forEach((i) => vistos.set(chaveNome(i.nome), i.nome));
+  [...vistos.values()].sort((x, y) => x.localeCompare(y, "pt-BR")).forEach((n) => {
+    const o = document.createElement("option"); o.value = n; dl.append(o);
+  });
+
+  const termo = $("busca").value.trim().toLowerCase();
+  const grupos = new Map();
+  estado.itens.forEach((i) => {
+    if (termo && !(i.nome.toLowerCase().includes(termo) || i.produto.toLowerCase().includes(termo))) return;
+    const k = chaveNome(i.nome);
+    if (!grupos.has(k)) grupos.set(k, { nome: i.nome, itens: [] });
+    grupos.get(k).itens.push(i);
+  });
+
+  const caixa = $("clientes"); caixa.replaceChildren();
+  if (!grupos.size) {
+    caixa.append(criar("p", "vazio", estado.itens.length
+      ? "Nenhum resultado para essa busca."
+      : "Ninguém está devendo no momento. Quando alguém comprar, adicione a compra ao lado."));
+  }
+  [...grupos.values()].sort((x, y) => x.nome.localeCompare(y.nome, "pt-BR")).forEach((g) => {
+    g.itens.sort((x, y) => String(x.data).localeCompare(String(y.data)));
+    const sec = criar("article", "cliente");
+    const topo = criar("div", "cliente-topo");
+    topo.append(criar("h3", "cliente-nome", g.nome),
+                criar("span", "cliente-total", brl(g.itens.reduce((s, i) => s + i.valor, 0))));
+    const ul = criar("ul", "itens");
+    g.itens.forEach((i) => {
+      const li = criar("li", "item");
+      const info = criar("div", "item-info");
+      info.append(criar("span", "item-produto", i.produto), criar("span", "item-data", "Desde " + quandoCurto(i.data)));
+      const acoes = criar("div", "item-acoes");
+      const bPagar = criar("button", "leve", "Registrar pagamento"); bPagar.type = "button";
+      bPagar.addEventListener("click", () => abrirJanela(
+        { titulo: "Registrar pagamento", texto: g.nome + " paga quanto de “" + i.produto + "”? Deve " + brl(i.valor) + ".", campo: true, valorInicial: (i.valor / 100).toFixed(2).replace(".", ","), botao: "Registrar" },
+        (v) => registrarPagamento(i.id, v)));
+      const bExcluir = criar("button", "leve", "Excluir"); bExcluir.type = "button";
+      bExcluir.setAttribute("aria-label", "Excluir " + i.produto + " de " + g.nome);
+      bExcluir.addEventListener("click", () => abrirJanela(
+        { titulo: "Excluir compra", texto: "Remover “" + i.produto + "” (" + brl(i.valor) + ") de " + g.nome + "? Isso ficará anotado no histórico.", campo: false, botao: "Excluir" },
+        () => excluirItem(i.id)));
+      acoes.append(bPagar, bExcluir);
+      li.append(info, criar("span", "item-valor", brl(i.valor)), acoes);
+      ul.append(li);
+    });
+    sec.append(topo, ul);
+    caixa.append(sec);
+  });
+
+  const lista = $("historico"); lista.replaceChildren();
+  if (!estado.historico.length) lista.append(criar("li", "vazio", "Ainda não há movimentações."));
+  const rotulos = { compra: "Compra", pagamento: "Pagamento", exclusao: "Excluído" };
+  estado.historico.forEach((h) => {
+    const li = criar("li", "hist-item");
+    li.append(criar("span", "hist-data", quando(h.data) + (h.por ? " · " + h.por : "")),
+              criar("span", "etiqueta " + h.tipo, rotulos[h.tipo] || h.tipo),
+              criar("span", "", h.nome + " – " + h.produto),
+              criar("span", "hist-valor", brl(h.valor)));
+    lista.append(li);
+  });
+}
+
+/* ---------- Formulário ---------- */
+$("form-compra").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const nome = $("nome").value, produto = $("produto").value, valor = lerValor($("valor").value);
+  const erro = $("erro");
+  if (!nome.trim()) { erro.textContent = "Digite o nome da cliente."; $("nome").focus(); return; }
+  if (!produto.trim()) { erro.textContent = "Digite o produto."; $("produto").focus(); return; }
+  if (!(valor > 0)) { erro.textContent = "Digite um valor válido, como 25,00."; $("valor").focus(); return; }
+  erro.textContent = "";
+  const existente = estado.itens.find((i) => chaveNome(i.nome) === chaveNome(nome)) ||
+                    estado.historico.find((h) => chaveNome(h.nome) === chaveNome(nome));
+  const btn = $("btn-add"); btn.disabled = true;
+  await adicionarCompra(existente ? existente.nome : nome, produto, valor);
+  btn.disabled = false;
+  $("produto").value = ""; $("valor").value = ""; $("nome").focus();
+});
+$("busca").addEventListener("input", desenhar);
+
+/* ---------- Backup ---------- */
+$("btn-exportar").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(estado, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cris-tiaras-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("btn-importar").addEventListener("click", () => $("arquivo").click());
+$("arquivo").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    let d;
+    try {
+      d = JSON.parse(leitor.result);
+      if (!Array.isArray(d.itens) || !Array.isArray(d.historico)) throw new Error();
+    } catch (err) { alert("Esse arquivo não parece ser um backup da loja."); return; }
+    abrirJanela({ titulo: "Restaurar backup", texto: "Os itens e o histórico do arquivo serão adicionados aos dados atuais (sem duplicar o que já existe). Continuar?", campo: false, botao: "Restaurar" },
+      async () => {
+        const ops = [];
+        d.itens.forEach((i) => ops.push((b) => b.set(doc(db, "itens", String(i.id || doc(collection(db, "itens")).id)),
+          { nome: i.nome, produto: i.produto, valor: i.valor, data: i.data })));
+        d.historico.forEach((h) => ops.push((b) => b.set(doc(db, "historico", String(h.id || doc(collection(db, "historico")).id)),
+          { tipo: h.tipo, nome: h.nome, produto: h.produto, valor: h.valor, data: h.data, por: h.por || "" })));
+        try {
+          for (let i = 0; i < ops.length; i += 400) {
+            const b = writeBatch(db);
+            ops.slice(i, i + 400).forEach((op) => op(b));
+            await b.commit();
+          }
+          alert("Backup restaurado.");
+        } catch (e2) { falha(e2); }
+      });
+  };
+  leitor.readAsText(f);
+});
+</script>
+</body>
+</html>
